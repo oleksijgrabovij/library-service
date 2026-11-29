@@ -1,8 +1,33 @@
+# Virtual environments
 venv/
+.venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+
+# Environment variables
 .env
-.idea/
+.env.*
+
+# Keep environment template
+!.env.example
+
+# Database
 db.sqlite3
+db.sqlite3-journal
+
+# IDE
+.idea/
+.vscode/
+
+# Coverage
 .coverage
+.coverage.*
 htmlcov/
+.pytest_cache/
+
+# System files
+.DS_Store
+Thumbs.db
