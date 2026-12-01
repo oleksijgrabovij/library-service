@@ -6,8 +6,8 @@ from django.db import models
 
 class Book(models.Model):
     class CoverChoices(models.TextChoices):
-        HARD = "HARD"
-        SOFT = "SOFT"
+        HARD = "HARD", "Hardcover"
+        SOFT = "SOFT", "Softcover"
 
     title = models.CharField(max_length=255)
     author = models.CharField(max_length=255)
@@ -19,8 +19,11 @@ class Book(models.Model):
     daily_fee = models.DecimalField(
         max_digits=8,
         decimal_places=2,
-        validators=[MinValueValidator(Decimal("0.00"))]
+        validators=[MinValueValidator(Decimal("0.01"))]
     )
+
+    class Meta:
+        ordering = ["title"]
 
     def __str__(self):
         return self.title
