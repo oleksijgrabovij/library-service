@@ -83,9 +83,9 @@ class BorrowingAPITests(APITestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data["results"]), 1)
         self.assertEqual(
-            response.data[0]["id"],
+            response.data["results"][0]["id"],
             own_borrowing.id,
         )
 
@@ -98,7 +98,7 @@ class BorrowingAPITests(APITestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 2)
+        self.assertEqual(len(response.data["results"]), 2)
 
     def test_admin_can_filter_by_user_id(self):
         own_borrowing = self.create_borrowing(user=self.user)
@@ -112,9 +112,9 @@ class BorrowingAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data["results"]), 1)
         self.assertEqual(
-            response.data[0]["id"],
+            response.data["results"][0]["id"],
             own_borrowing.id,
         )
 
@@ -130,9 +130,9 @@ class BorrowingAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data["results"]), 1)
         self.assertEqual(
-            response.data[0]["user"],
+            response.data["results"][0]["user"],
             self.user.id,
         )
 
@@ -148,8 +148,8 @@ class BorrowingAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
-        self.assertEqual(response.data[0]["id"], active.id)
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(response.data["results"][0]["id"], active.id)
 
     def test_filter_returned_borrowings(self):
         self.create_borrowing()
@@ -163,8 +163,8 @@ class BorrowingAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
-        self.assertEqual(response.data[0]["id"], returned.id)
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(response.data["results"][0]["id"], returned.id)
 
     def test_list_without_filter_returns_all_own_borrowings(self):
         self.create_borrowing()
@@ -175,7 +175,7 @@ class BorrowingAPITests(APITestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 2)
+        self.assertEqual(len(response.data["results"]), 2)
 
     def test_user_can_retrieve_own_borrowing(self):
         borrowing = self.create_borrowing()

@@ -4,6 +4,7 @@ from django.utils import timezone
 
 from rest_framework import mixins, serializers, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -40,12 +41,23 @@ class BorrowingViewSet(
 
         is_active = self.request.query_params.get("is_active")
 
-        if is_active == "true":
-            queryset = queryset.filter(actual_return_date__isnull=True)
-        elif is_active == "false":
-            queryset = queryset.filter(actual_return_date__isnull=False)
+        if is_active is not None:
+            is_active = is_active.strip().lower()
 
-        return queryset.order_by("-borrow_date", "-id")
+            if is_active == "true":
+                queryset = queryset.filter(
+                    actual_return_date__isnull=True
+                )
+            elif is_active == "false":
+                queryset = queryset.filter(
+                    actual_return_date__isnull=False
+                )
+            else:
+                raise ValidationError({
+                    "is_active": "Must be 'true' or 'false'."
+                })
+
+        return queryset
 
     @transaction.atomic
     def perform_create(self, serializer):

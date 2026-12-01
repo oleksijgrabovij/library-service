@@ -41,7 +41,7 @@ class BookAPITests(APITestCase):
         response = self.client.get(self.list_url)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
+        self.assertEqual(len(response.data["results"]), 1)
 
     def test_anonymous_user_can_retrieve_book(self):
         response = self.client.get(self.detail_url)
